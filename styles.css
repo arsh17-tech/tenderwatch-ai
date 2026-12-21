@@ -415,12 +415,12 @@ a {
   color: var(--ink-soft);
 }
 
-/* Layered Colorful Paper Dossier Stack */
+/* Layered Selectable Paper Dossier Stack */
 .dossier-wrap {
   position: relative;
 }
 
-.fan-toggle {
+.stack-input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -429,29 +429,76 @@ a {
 .dossier-stack-area {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
+}
+
+.dossier-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.deck-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deck-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.16s var(--ease-snappy), background-color 0.2s ease, color 0.2s ease;
+}
+
+.deck-pill:hover {
+  transform: translateY(-2px);
+}
+
+#card-1:checked ~ .dossier-stack-area .pill-1 {
+  background: var(--emerald);
+  color: #ffffff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+#card-2:checked ~ .dossier-stack-area .pill-2 {
+  background: var(--coral);
+  color: #ffffff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+#card-3:checked ~ .dossier-stack-area .pill-3 {
+  background: var(--cobalt);
+  color: #ffffff;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .dossier-hint {
   display: inline-flex;
   align-items: center;
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   color: var(--ink);
-  background: var(--card);
+  background: var(--marigold-soft);
   border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--cobalt);
-  padding: 6px 12px;
-  margin-bottom: 34px;
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 5px 11px;
   cursor: pointer;
   user-select: none;
   transition: transform 0.18s var(--ease-snappy), box-shadow 0.18s var(--ease-snappy), background-color 0.2s ease;
 }
 
 .dossier-hint:hover {
-  background: var(--marigold-soft);
+  background: var(--marigold);
   transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--cobalt);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .hint-open {
@@ -467,95 +514,114 @@ a {
 }
 
 #fan-toggle:checked ~ .dossier-stack-area .dossier-hint {
-  background: var(--marigold);
+  background: var(--ink);
+  color: #ffffff;
 }
 
 .dossier-stack {
   position: relative;
   width: 100%;
-  min-height: 365px;
+  height: 365px;
 }
 
 .sheet {
-  background: var(--card);
-  border: 1.5px solid var(--ink);
-  padding: 24px;
-  transition: transform 0.45s var(--ease-snappy), box-shadow 0.45s var(--ease-snappy), z-index 0s;
-}
-
-.sheet-back,
-.sheet-mid {
   position: absolute;
   inset: 0;
-  padding-top: 16px;
-}
-
-/* Colorful tinted back folders */
-.sheet-back {
-  background: #ffe0d6;
-  transform: translate(22px, -22px) rotate(4deg);
-  z-index: 1;
-}
-
-.sheet-mid {
-  background: #dbe8ff;
-  transform: translate(11px, -11px) rotate(2deg);
-  z-index: 2;
-}
-
-.sheet-front {
-  position: relative;
-  z-index: 3;
-  min-height: 360px;
-  box-shadow: 8px 8px 0 var(--cobalt);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  padding: 22px 24px;
+  cursor: pointer;
+  transition: transform 0.45s var(--ease-snappy), box-shadow 0.45s var(--ease-snappy);
 }
 
-/* Fan sheets clearly downward on hover OR click toggle */
-.dossier-stack-area:hover .sheet-back,
-#fan-toggle:checked ~ .dossier-stack-area .sheet-back {
-  transform: translate(-10px, -16px) rotate(-1.5deg);
-  box-shadow: 6px 6px 0 var(--coral);
+/* Subtle paper tint per tender so all 3 sheets stand apart */
+.sheet-c1 {
+  background: #ffffff;
+  box-shadow: 8px 8px 0 var(--emerald);
 }
 
-.dossier-stack-area:hover .sheet-mid,
-#fan-toggle:checked ~ .dossier-stack-area .sheet-mid {
-  transform: translate(4px, 76px) rotate(0.8deg);
-  box-shadow: 6px 6px 0 var(--cobalt-deep);
+.sheet-c2 {
+  background: #fff1ec;
+  box-shadow: 8px 8px 0 var(--coral);
 }
 
-.dossier-stack-area:hover .sheet-front,
-#fan-toggle:checked ~ .dossier-stack-area .sheet-front {
-  transform: translate(16px, 168px) rotate(1.8deg);
-  box-shadow: 10px 10px 0 var(--cobalt);
+.sheet-c3 {
+  background: #edf3ff;
+  box-shadow: 8px 8px 0 var(--cobalt);
 }
 
-/* Pull an individual back sheet right to the front when hovered */
-.dossier-stack-area:hover .sheet-back:hover,
-#fan-toggle:checked ~ .dossier-stack-area .sheet-back:hover {
+/* Color-coded card header tags */
+.tab-energy-card { background: var(--emerald); }
+.tab-works-card { background: var(--coral); }
+.tab-tech-card { background: var(--cobalt); }
+
+/* --- Default Stacked Positions (Based on Which Radio Is Checked) --- */
+/* Front slot */
+#card-1:checked ~ .dossier-stack-area .sheet-c1,
+#card-2:checked ~ .dossier-stack-area .sheet-c2,
+#card-3:checked ~ .dossier-stack-area .sheet-c3 {
+  z-index: 3;
+  transform: translate(0, 0) rotate(0deg);
+}
+
+/* Middle slot */
+#card-1:checked ~ .dossier-stack-area .sheet-c2,
+#card-2:checked ~ .dossier-stack-area .sheet-c3,
+#card-3:checked ~ .dossier-stack-area .sheet-c1 {
+  z-index: 2;
+  transform: translate(12px, -12px) rotate(2deg);
+}
+
+/* Back slot */
+#card-1:checked ~ .dossier-stack-area .sheet-c3,
+#card-2:checked ~ .dossier-stack-area .sheet-c1,
+#card-3:checked ~ .dossier-stack-area .sheet-c2 {
+  z-index: 1;
+  transform: translate(24px, -24px) rotate(4deg);
+}
+
+/* --- Fanned Open Positions (On Hover OR Fan Button Click) --- */
+/* Back card slides up top */
+#card-1:checked ~ .dossier-stack-area:hover .sheet-c3,
+#card-2:checked ~ .dossier-stack-area:hover .sheet-c1,
+#card-3:checked ~ .dossier-stack-area:hover .sheet-c2,
+#fan-toggle:checked ~ #card-1:checked ~ .dossier-stack-area .sheet-c3,
+#fan-toggle:checked ~ #card-2:checked ~ .dossier-stack-area .sheet-c1,
+#fan-toggle:checked ~ #card-3:checked ~ .dossier-stack-area .sheet-c2 {
+  transform: translate(-10px, -18px) rotate(-1.5deg);
+}
+
+/* Middle card slides to center */
+#card-1:checked ~ .dossier-stack-area:hover .sheet-c2,
+#card-2:checked ~ .dossier-stack-area:hover .sheet-c3,
+#card-3:checked ~ .dossier-stack-area:hover .sheet-c1,
+#fan-toggle:checked ~ #card-1:checked ~ .dossier-stack-area .sheet-c2,
+#fan-toggle:checked ~ #card-2:checked ~ .dossier-stack-area .sheet-c3,
+#fan-toggle:checked ~ #card-3:checked ~ .dossier-stack-area .sheet-c1 {
+  transform: translate(4px, 78px) rotate(0.8deg);
+}
+
+/* Front (selected) card slides down so every title peeks out cleanly */
+#card-1:checked ~ .dossier-stack-area:hover .sheet-c1,
+#card-2:checked ~ .dossier-stack-area:hover .sheet-c2,
+#card-3:checked ~ .dossier-stack-area:hover .sheet-c3,
+#fan-toggle:checked ~ #card-1:checked ~ .dossier-stack-area .sheet-c1,
+#fan-toggle:checked ~ #card-2:checked ~ .dossier-stack-area .sheet-c2,
+#fan-toggle:checked ~ #card-3:checked ~ .dossier-stack-area .sheet-c3 {
+  transform: translate(16px, 174px) rotate(1.8deg);
+}
+
+/* Pop any fanned sheet straight to top when hovering it directly */
+.dossier-stack-area:hover .sheet:hover,
+#fan-toggle:checked ~ .dossier-stack-area .sheet:hover {
   z-index: 10;
-  transform: translate(-10px, -16px) rotate(0deg) scale(1.015);
 }
 
-.dossier-stack-area:hover .sheet-mid:hover,
-#fan-toggle:checked ~ .dossier-stack-area .sheet-mid:hover {
-  z-index: 10;
-  transform: translate(4px, 60px) rotate(0deg) scale(1.015);
-}
-
-.mini-cat {
-  font-size: 0.64rem;
-  font-weight: 800;
-  padding: 2px 7px;
-  border: 1px solid var(--ink);
-}
-
-.sheet-mini-org {
-  font-size: 0.84rem;
-  color: var(--ink-soft);
-  margin-bottom: 18px;
+.dossier-stack-area .sheet:hover {
+  box-shadow: 10px 10px 0 var(--ink);
 }
 
 .sheet-head-row {
@@ -657,6 +723,18 @@ a {
   animation: stampDown 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards;
 }
 
+.stamp-coral {
+  border-color: var(--coral);
+  color: var(--coral);
+  background: #ffe8e2;
+}
+
+.stamp-cobalt {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+  background: #e3ecff;
+}
+
 .stamp-label {
   font-size: 0.62rem;
   font-weight: 800;
@@ -698,6 +776,28 @@ a {
     #19a182 12px
   );
   animation: fillBar 1.15s var(--ease-snappy) 0.55s forwards;
+}
+
+.fill-c2 {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--coral),
+    var(--coral) 6px,
+    #f06f54 6px,
+    #f06f54 12px
+  );
+  animation: fillBarC2 1.15s var(--ease-snappy) 0.55s forwards;
+}
+
+.fill-c3 {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cobalt),
+    var(--cobalt) 6px,
+    #4c72f0 6px,
+    #4c72f0 12px
+  );
+  animation: fillBarC3 1.15s var(--ease-snappy) 0.55s forwards;
 }
 
 .sheet-meta {
@@ -1210,6 +1310,16 @@ a {
   to { width: 89%; }
 }
 
+@keyframes fillBarC2 {
+  from { width: 0%; }
+  to { width: 71%; }
+}
+
+@keyframes fillBarC3 {
+  from { width: 0%; }
+  to { width: 78%; }
+}
+
 @keyframes rowReveal {
   from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: translateX(0); }
@@ -1246,9 +1356,9 @@ a {
   .hl-swipe {
     background-size: 100% 100% !important;
   }
-  .meter-fill {
-    width: 89% !important;
-  }
+  .meter-fill { width: 89% !important; }
+  .fill-c2 { width: 71% !important; }
+  .fill-c3 { width: 78% !important; }
 }
 
 /* =============================================
