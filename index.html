@@ -117,28 +117,36 @@
 
         <!-- Layered Paper Dossier Stack (Real MPPGCL Tender) -->
         <div class="dossier-wrap fade-in d3" aria-label="Stacked real tender folders from eprocure.gov.in">
-          <p class="dossier-hint mono">Hover stack to fan sheets &nearr;</p>
+          <input type="checkbox" id="fan-toggle" class="fan-toggle" aria-label="Toggle fanned tender sheets" />
 
-          <div class="dossier-stack">
-            <!-- Back sheet: MOIL -->
-            <div class="sheet sheet-back" aria-hidden="true">
-              <div class="sheet-top mono">
-                <span>2026_MOIL_859518_1</span>
-                <span>TECH</span>
-              </div>
-              <p class="sheet-mini-title">Cloud Wi-Fi Access Points &mdash; Kandri Mine</p>
-              <div class="sheet-lines"><span></span><span></span></div>
-            </div>
+          <div class="dossier-stack-area">
+            <label for="fan-toggle" class="dossier-hint mono">
+              <span class="hint-closed">Hover or click to fan sheets &nearr;</span>
+              <span class="hint-open">Sheets fanned &mdash; click to stack &times;</span>
+            </label>
 
-            <!-- Middle sheet: EPIL -->
-            <div class="sheet sheet-mid" aria-hidden="true">
-              <div class="sheet-top mono">
-                <span>2026_EPIL_859531_1</span>
-                <span>WORKS</span>
+            <div class="dossier-stack">
+              <!-- Back sheet: MOIL -->
+              <div class="sheet sheet-back">
+                <div class="sheet-top mono">
+                  <span>2026_MOIL_859518_1</span>
+                  <span class="mini-cat cat-tech">TECH</span>
+                </div>
+                <p class="sheet-mini-title">Cloud Wi-Fi Access Points &mdash; Kandri Mine</p>
+                <p class="sheet-mini-org">MOIL Limited &middot; Closes 28 Dec 2026</p>
+                <div class="sheet-lines"><span></span><span></span><span></span></div>
               </div>
-              <p class="sheet-mini-title">SBVD &amp; LAC Building &mdash; Puri, Odisha</p>
-              <div class="sheet-lines"><span></span><span></span><span></span></div>
-            </div>
+
+              <!-- Middle sheet: EPIL -->
+              <div class="sheet sheet-mid">
+                <div class="sheet-top mono">
+                  <span>2026_EPIL_859531_1</span>
+                  <span class="mini-cat cat-works">WORKS</span>
+                </div>
+                <p class="sheet-mini-title">SBVD &amp; LAC Building &mdash; Puri, Odisha</p>
+                <p class="sheet-mini-org">Engineering Projects (India) Ltd &middot; Closes 26 Dec 2026</p>
+                <div class="sheet-lines"><span></span><span></span><span></span></div>
+              </div>
 
             <!-- Front active sheet: MPPGCL -->
             <article class="sheet sheet-front">
@@ -186,6 +194,7 @@
                 </div>
               </dl>
             </article>
+            </div>
           </div>
         </div>
 

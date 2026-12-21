@@ -304,7 +304,7 @@ a {
    6. Hero Section (Editorial + Dossier Stack)
    ============================================= */
 .hero {
-  padding: 72px 0 88px;
+  padding: 68px 0 185px;
 }
 
 .hero-grid {
@@ -420,41 +420,86 @@ a {
   position: relative;
 }
 
+.fan-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dossier-stack-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
 .dossier-hint {
-  text-align: right;
+  display: inline-flex;
+  align-items: center;
   font-size: 0.74rem;
-  color: var(--ink-soft);
-  margin-bottom: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--cobalt);
+  padding: 6px 12px;
+  margin-bottom: 34px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.18s var(--ease-snappy), box-shadow 0.18s var(--ease-snappy), background-color 0.2s ease;
+}
+
+.dossier-hint:hover {
+  background: var(--marigold-soft);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--cobalt);
+}
+
+.hint-open {
+  display: none;
+}
+
+#fan-toggle:checked ~ .dossier-stack-area .hint-closed {
+  display: none;
+}
+
+#fan-toggle:checked ~ .dossier-stack-area .hint-open {
+  display: inline;
+}
+
+#fan-toggle:checked ~ .dossier-stack-area .dossier-hint {
+  background: var(--marigold);
 }
 
 .dossier-stack {
   position: relative;
-  min-height: 370px;
+  width: 100%;
+  min-height: 365px;
 }
 
 .sheet {
   background: var(--card);
   border: 1.5px solid var(--ink);
   padding: 24px;
-  transition: transform 0.45s var(--ease-snappy), box-shadow 0.45s var(--ease-snappy);
+  transition: transform 0.45s var(--ease-snappy), box-shadow 0.45s var(--ease-snappy), z-index 0s;
 }
 
 .sheet-back,
 .sheet-mid {
   position: absolute;
   inset: 0;
+  padding-top: 16px;
 }
 
 /* Colorful tinted back folders */
 .sheet-back {
   background: #ffe0d6;
-  transform: translate(24px, -22px) rotate(4.2deg);
+  transform: translate(22px, -22px) rotate(4deg);
   z-index: 1;
 }
 
 .sheet-mid {
   background: #dbe8ff;
-  transform: translate(12px, -11px) rotate(2deg);
+  transform: translate(11px, -11px) rotate(2deg);
   z-index: 2;
 }
 
@@ -468,17 +513,49 @@ a {
   justify-content: space-between;
 }
 
-.dossier-stack:hover .sheet-back {
-  transform: translate(44px, -38px) rotate(8deg);
+/* Fan sheets clearly downward on hover OR click toggle */
+.dossier-stack-area:hover .sheet-back,
+#fan-toggle:checked ~ .dossier-stack-area .sheet-back {
+  transform: translate(-10px, -16px) rotate(-1.5deg);
+  box-shadow: 6px 6px 0 var(--coral);
 }
 
-.dossier-stack:hover .sheet-mid {
-  transform: translate(22px, -20px) rotate(3.8deg);
+.dossier-stack-area:hover .sheet-mid,
+#fan-toggle:checked ~ .dossier-stack-area .sheet-mid {
+  transform: translate(4px, 76px) rotate(0.8deg);
+  box-shadow: 6px 6px 0 var(--cobalt-deep);
 }
 
-.dossier-stack:hover .sheet-front {
-  transform: translate(-6px, 4px) rotate(-1deg);
-  box-shadow: 12px 12px 0 var(--cobalt);
+.dossier-stack-area:hover .sheet-front,
+#fan-toggle:checked ~ .dossier-stack-area .sheet-front {
+  transform: translate(16px, 168px) rotate(1.8deg);
+  box-shadow: 10px 10px 0 var(--cobalt);
+}
+
+/* Pull an individual back sheet right to the front when hovered */
+.dossier-stack-area:hover .sheet-back:hover,
+#fan-toggle:checked ~ .dossier-stack-area .sheet-back:hover {
+  z-index: 10;
+  transform: translate(-10px, -16px) rotate(0deg) scale(1.015);
+}
+
+.dossier-stack-area:hover .sheet-mid:hover,
+#fan-toggle:checked ~ .dossier-stack-area .sheet-mid:hover {
+  z-index: 10;
+  transform: translate(4px, 60px) rotate(0deg) scale(1.015);
+}
+
+.mini-cat {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border: 1px solid var(--ink);
+}
+
+.sheet-mini-org {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
 }
 
 .sheet-head-row {
@@ -520,11 +597,18 @@ a {
   margin-bottom: 18px;
 }
 
+.sheet-back .sheet-top,
+.sheet-mid .sheet-top {
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+}
+
 .sheet-mini-title {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  line-height: 1.2;
   color: var(--ink);
-  margin-bottom: 14px;
+  margin-bottom: 4px;
 }
 
 .sheet-lines span {
@@ -1172,7 +1256,7 @@ a {
    ============================================= */
 @media (max-width: 960px) {
   .hero {
-    padding: 52px 0 64px;
+    padding: 52px 0 210px;
   }
 
   .hero-grid,
