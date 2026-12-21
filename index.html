@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TenderWatch AI — Live Official Tenders</title>
+  <title>TenderWatch AI — Sample Tender Data</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,7 +17,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#live-desk">Live Tenders</a>
+        <a href="#sample-desk">Sample Data</a>
         <a href="#features">What It Does</a>
         <a href="#how-it-works">Process</a>
         <a href="#contact">Contact</a>
@@ -34,37 +34,9 @@
     </div>
   </header>
 
-  <!-- Live Official Tender Ticker (Pauses on Hover) -->
-  <div class="ticker" aria-label="Live active tenders from eprocure.gov.in">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span class="ticker-badge">LIVE &middot; CPPP</span>
-        <span class="ticker-item"><b>2026_MPPGC_859530_1</b> 07 MW Solar PV Cleaning (MPPGCL) &middot; <em>Closes 07 Jan 2027</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_EPIL_859531_1</b> SBVD &amp; LAC Building, Puri (EPIL) &middot; <em>Closes 26 Dec 2026</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_MOIL_859518_1</b> Cloud Wi-Fi Access Points (MOIL Ltd) &middot; <em>Closes 28 Dec 2026</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_MECON_859524_1</b> Gas Filter Cartridges (MECON Ltd) &middot; <em>Closes 02 Jan 2027</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_DHI_859529_1</b> Hire of Road Roller (Bridge &amp; Roof Co.) &middot; <em>Closes 26 Dec 2026</em></span>
-        <span class="ticker-sep">&bull;</span>
-      </div>
-      <!-- Duplicate group for seamless looping -->
-      <div class="ticker-group" aria-hidden="true">
-        <span class="ticker-badge">LIVE &middot; CPPP</span>
-        <span class="ticker-item"><b>2026_MPPGC_859530_1</b> 07 MW Solar PV Cleaning (MPPGCL) &middot; <em>Closes 07 Jan 2027</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_EPIL_859531_1</b> SBVD &amp; LAC Building, Puri (EPIL) &middot; <em>Closes 26 Dec 2026</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_MOIL_859518_1</b> Cloud Wi-Fi Access Points (MOIL Ltd) &middot; <em>Closes 28 Dec 2026</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_MECON_859524_1</b> Gas Filter Cartridges (MECON Ltd) &middot; <em>Closes 02 Jan 2027</em></span>
-        <span class="ticker-sep">&bull;</span>
-        <span class="ticker-item"><b>2026_DHI_859529_1</b> Hire of Road Roller (Bridge &amp; Roof Co.) &middot; <em>Closes 26 Dec 2026</em></span>
-        <span class="ticker-sep">&bull;</span>
-      </div>
-    </div>
+  <!-- Sample Data Ticker (Built from tenders.js, Pauses on Hover) -->
+  <div class="ticker" aria-label="Sample tender data from eprocure.gov.in">
+    <div class="ticker-track" id="ticker-track"></div>
   </div>
 
   <main>
@@ -75,8 +47,8 @@
 
         <div class="hero-copy">
           <div class="kicker">
-            <span class="kicker-pill">LIVE FEED</span>
-            <span>Real notices from eprocure.gov.in</span>
+            <span class="kicker-pill">SAMPLE DATA</span>
+            <span>Real notices snapshot from eprocure.gov.in</span>
           </div>
 
           <!-- Masked baseline line reveal -->
@@ -87,13 +59,13 @@
           </h1>
 
           <p class="hero-lead fade-in d3">
-            TenderWatch AI brings official public procurement notices together
-            in one colorful, calm workspace &mdash; starting with verified active
-            tenders from India&rsquo;s Central Public Procurement Portal.
+            TenderWatch AI organizes public procurement notices in one colorful,
+            calm workspace &mdash; powered here by editable sample data sourced
+            from India&rsquo;s Central Public Procurement Portal.
           </p>
 
           <div class="hero-actions fade-in d4">
-            <a href="#live-desk" class="btn btn-coral">Browse Live Tenders &darr;</a>
+            <a href="#sample-desk" class="btn btn-coral">Browse Sample Data &darr;</a>
             <a href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               Visit Official Portal &nearr;
             </a>
@@ -101,12 +73,12 @@
 
           <div class="hero-ledger fade-in d4">
             <div class="ledger-cell lc-cobalt">
-              <span class="mono-val">5 Open</span>
-              <span class="ledger-label">Featured Notices</span>
+              <span class="mono-val" id="open-count">5 Open</span>
+              <span class="ledger-label">Auto-Updated Today</span>
             </div>
             <div class="ledger-cell lc-emerald">
               <span class="mono-val">CPPP</span>
-              <span class="ledger-label">Official Source</span>
+              <span class="ledger-label">Sample Source</span>
             </div>
             <div class="ledger-cell lc-coral">
               <span class="mono-val">Dec &rsquo;26</span>
@@ -115,8 +87,8 @@
           </div>
         </div>
 
-        <!-- Layered Selectable Paper Dossier Stack (3 Real CPPP Tenders) -->
-        <div class="dossier-wrap fade-in d3" aria-label="Selectable real tender folders from eprocure.gov.in">
+        <!-- Layered Selectable Paper Dossier Stack (Built from tenders.js) -->
+        <div class="dossier-wrap fade-in d3" aria-label="Selectable sample tender folders">
           <input type="checkbox" id="fan-toggle" class="stack-input" aria-label="Toggle fanned tender sheets" />
           <input type="radio" name="active-card" id="card-1" class="stack-input" checked />
           <input type="radio" name="active-card" id="card-2" class="stack-input" />
@@ -124,254 +96,63 @@
 
           <div class="dossier-stack-area">
             <div class="dossier-controls">
-              <div class="deck-pills mono" role="tablist" aria-label="Select tender sheet">
-                <label for="card-1" class="deck-pill pill-1">1. Solar</label>
-                <label for="card-2" class="deck-pill pill-2">2. Building</label>
-                <label for="card-3" class="deck-pill pill-3">3. Wi-Fi</label>
-              </div>
+              <div class="deck-pills mono" id="deck-pills" role="tablist" aria-label="Select tender sheet"></div>
               <label for="fan-toggle" class="dossier-hint mono">
                 <span class="hint-closed">Fan sheets &nearr;</span>
                 <span class="hint-open">Stack sheets &times;</span>
               </label>
             </div>
 
-            <div class="dossier-stack">
-              <!-- Card 1: MPPGCL Solar Panel Cleaning -->
-              <label for="card-1" class="sheet sheet-c1">
-                <div class="sheet-head-row">
-                  <span class="sheet-tab tab-energy-card mono">01 &middot; ENERGY</span>
-                  <span class="due-pill mono">17 DAYS LEFT</span>
-                </div>
-
-                <div class="sheet-top mono">
-                  <span>2026_MPPGC_859530_1</span>
-                  <span>CPPP LIVE</span>
-                </div>
-
-                <h2 class="sheet-title">Solar Panel Cleaning at 07 MW PV Plant</h2>
-                <p class="sheet-org">Madhya Pradesh Power Generating Co. Ltd. (MPPGCL)</p>
-
-                <div class="stamp" aria-label="Status open and verified on CPPP">
-                  <span class="stamp-label">CPPP</span>
-                  <span class="stamp-score">OPEN</span>
-                </div>
-
-                <div class="meter-row">
-                  <div class="meter-head mono">
-                    <span>Bidding Window Open</span>
-                    <span>Closes 07 Jan 2027</span>
-                  </div>
-                  <div class="meter-track">
-                    <div class="meter-fill fill-c1"></div>
-                  </div>
-                </div>
-
-                <dl class="sheet-meta mono">
-                  <div>
-                    <dt>Ref No.</dt>
-                    <dd>ENQ-46/AE(E)</dd>
-                  </div>
-                  <div>
-                    <dt>Published</dt>
-                    <dd>19 Dec 2026</dd>
-                  </div>
-                  <div>
-                    <dt>Closing Time</dt>
-                    <dd>05:00 PM</dd>
-                  </div>
-                </dl>
-              </label>
-
-              <!-- Card 2: EPIL Building Construction -->
-              <label for="card-2" class="sheet sheet-c2">
-                <div class="sheet-head-row">
-                  <span class="sheet-tab tab-works-card mono">02 &middot; WORKS</span>
-                  <span class="due-pill mono">5 DAYS LEFT</span>
-                </div>
-
-                <div class="sheet-top mono">
-                  <span>2026_EPIL_859531_1</span>
-                  <span>CPPP LIVE</span>
-                </div>
-
-                <h2 class="sheet-title">SBVD &amp; LAC Building, Puri, Odisha</h2>
-                <p class="sheet-org">Engineering Projects (India) Ltd (EPIL)</p>
-
-                <div class="stamp stamp-coral" aria-label="Status open and closing soon">
-                  <span class="stamp-label">SOON</span>
-                  <span class="stamp-score">OPEN</span>
-                </div>
-
-                <div class="meter-row">
-                  <div class="meter-head mono">
-                    <span>Bidding Window Open</span>
-                    <span>Closes 26 Dec 2026</span>
-                  </div>
-                  <div class="meter-track">
-                    <div class="meter-fill fill-c2"></div>
-                  </div>
-                </div>
-
-                <dl class="sheet-meta mono">
-                  <div>
-                    <dt>Ref No.</dt>
-                    <dd>EPI/PCO/283</dd>
-                  </div>
-                  <div>
-                    <dt>Published</dt>
-                    <dd>19 Dec 2026</dd>
-                  </div>
-                  <div>
-                    <dt>Closing Time</dt>
-                    <dd>03:00 PM</dd>
-                  </div>
-                </dl>
-              </label>
-
-              <!-- Card 3: MOIL Cloud Wi-Fi -->
-              <label for="card-3" class="sheet sheet-c3">
-                <div class="sheet-head-row">
-                  <span class="sheet-tab tab-tech-card mono">03 &middot; TECH</span>
-                  <span class="due-pill mono">7 DAYS LEFT</span>
-                </div>
-
-                <div class="sheet-top mono">
-                  <span>2026_MOIL_859518_1</span>
-                  <span>CPPP LIVE</span>
-                </div>
-
-                <h2 class="sheet-title">12 Cloud Wi-Fi Access Points, Kandri Mine</h2>
-                <p class="sheet-org">MOIL Limited &mdash; Systems &amp; IT</p>
-
-                <div class="stamp stamp-cobalt" aria-label="Status open on CPPP">
-                  <span class="stamp-label">CPPP</span>
-                  <span class="stamp-score">OPEN</span>
-                </div>
-
-                <div class="meter-row">
-                  <div class="meter-head mono">
-                    <span>Bidding Window Open</span>
-                    <span>Closes 28 Dec 2026</span>
-                  </div>
-                  <div class="meter-track">
-                    <div class="meter-fill fill-c3"></div>
-                  </div>
-                </div>
-
-                <dl class="sheet-meta mono">
-                  <div>
-                    <dt>Ref No.</dt>
-                    <dd>SYST/WIFIPh2</dd>
-                  </div>
-                  <div>
-                    <dt>Published</dt>
-                    <dd>19 Dec 2026</dd>
-                  </div>
-                  <div>
-                    <dt>Closing Time</dt>
-                    <dd>03:00 PM</dd>
-                  </div>
-                </dl>
-              </label>
-            </div>
+            <div class="dossier-stack" id="dossier-stack"></div>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- Pure-CSS Filterable Live Official Tender Desk -->
-    <section id="live-desk" class="section section-sky section-ruled">
+    <!-- Searchable & Filterable Sample Data Desk (Built from tenders.js) -->
+    <section id="sample-desk" class="section section-sky section-ruled">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow mono eyebrow-cobalt">01 / Live Desk &mdash; Official Data</span>
-          <h2>Active government tenders from eprocure.gov.in</h2>
+          <span class="eyebrow mono eyebrow-cobalt">01 / Sample Data Desk</span>
+          <h2>Browse &amp; search sample government tenders</h2>
           <p>
-            Click a category tab to filter real notices published in December 2026
-            (pure HTML &amp; CSS, no JavaScript).
+            Every tender below loads from <strong>tenders.js</strong>. Search by
+            keyword, Tender ID, or organization &mdash; days left and
+            &ldquo;Closed&rdquo; update automatically from the closing date.
           </p>
         </div>
 
         <div class="feed-shell reveal">
-          <input class="filter-input" type="radio" name="bid-filter" id="f-all" checked />
-          <input class="filter-input" type="radio" name="bid-filter" id="f-energy" />
-          <input class="filter-input" type="radio" name="bid-filter" id="f-works" />
-          <input class="filter-input" type="radio" name="bid-filter" id="f-tech" />
-
           <div class="feed-bar">
-            <div class="feed-tabs" role="tablist" aria-label="Filter official tenders">
-              <label for="f-all" class="tab-btn tab-all">All (5)</label>
-              <label for="f-energy" class="tab-btn tab-energy">Energy (2)</label>
-              <label for="f-works" class="tab-btn tab-works">Works (2)</label>
-              <label for="f-tech" class="tab-btn tab-tech">Tech (1)</label>
+            <div class="feed-tabs" role="tablist" aria-label="Filter sample tenders">
+              <button type="button" class="tab-btn js-filter-btn tab-all is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="tab-btn js-filter-btn tab-energy" data-filter="energy" role="tab" aria-selected="false">Energy</button>
+              <button type="button" class="tab-btn js-filter-btn tab-works" data-filter="works" role="tab" aria-selected="false">Works</button>
+              <button type="button" class="tab-btn js-filter-btn tab-tech" data-filter="tech" role="tab" aria-selected="false">Tech</button>
             </div>
-            <span class="mono feed-status">Source: eprocure.gov.in &middot; Snapshot 21 Dec 2026</span>
+
+            <div class="search-wrap">
+              <input
+                type="search"
+                id="tender-search"
+                class="search-input mono"
+                placeholder="Search ID, title, org, ref..."
+                aria-label="Search tenders"
+              />
+              <button type="button" id="clear-search" class="clear-btn mono" hidden>Clear &times;</button>
+            </div>
           </div>
 
-          <div class="feed-list">
-            <!-- Row 1 -->
-            <div class="feed-row" data-cat="energy">
-              <span class="mono row-id">2026_MPPGC_859530_1</span>
-              <div class="row-main">
-                <strong>Cleaning Work of Solar Panel at 07 MW Solar PV Plant, Rataguradiya</strong>
-                <span>MPPGCL &middot; Ref: ENQ-46/AE(E)/2026-27/1245 &middot; Published 19 Dec 2026</span>
-              </div>
-              <span class="row-cat cat-energy mono">ENERGY</span>
-              <span class="row-date mono">07 Jan 2027</span>
-              <a class="row-link mono" href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
-            </div>
-
-            <!-- Row 2 -->
-            <div class="feed-row" data-cat="works">
-              <span class="mono row-id">2026_EPIL_859531_1</span>
-              <div class="row-main">
-                <strong>Construction of Sub-Block Veterinary Dispensary &amp; LAC Building, Puri</strong>
-                <span>Engineering Projects (India) Ltd, Odisha &middot; Ref: EPI/PCO/BBSR/1059/283</span>
-              </div>
-              <span class="row-cat cat-works mono">WORKS</span>
-              <span class="row-date mono date-soon">26 Dec 2026</span>
-              <a class="row-link mono" href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
-            </div>
-
-            <!-- Row 3 -->
-            <div class="feed-row" data-cat="tech">
-              <span class="mono row-id">2026_MOIL_859518_1</span>
-              <div class="row-main">
-                <strong>Installation of 12 Enterprise Cloud Managed Wi-Fi Access Points, Kandri Mine</strong>
-                <span>MOIL Limited &middot; Ref: KD/Gr3/SYST/WIFIPh2/26-27/2214</span>
-              </div>
-              <span class="row-cat cat-tech mono">TECH</span>
-              <span class="row-date mono date-soon">28 Dec 2026</span>
-              <a class="row-link mono" href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
-            </div>
-
-            <!-- Row 4 -->
-            <div class="feed-row" data-cat="energy">
-              <span class="mono row-id">2026_MECON_859524_1</span>
-              <div class="row-main">
-                <strong>Procurement of Gas Filter Cartridges for Gas Chromatograph</strong>
-                <span>MECON Limited &middot; Ref: 11.74/Gas Filter Cartridges</span>
-              </div>
-              <span class="row-cat cat-energy mono">ENERGY</span>
-              <span class="row-date mono">02 Jan 2027</span>
-              <a class="row-link mono" href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
-            </div>
-
-            <!-- Row 5 -->
-            <div class="feed-row" data-cat="works">
-              <span class="mono row-id">2026_DHI_859529_1</span>
-              <div class="row-main">
-                <strong>Hire of Road Roller for Infrastructure &amp; Construction Works</strong>
-                <span>Dept. of Heavy Industry &middot; Bridge and Roof Co. (I) Ltd</span>
-              </div>
-              <span class="row-cat cat-works mono">WORKS</span>
-              <span class="row-date mono date-soon">26 Dec 2026</span>
-              <a class="row-link mono" href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
-            </div>
+          <div class="feed-meta-bar mono">
+            <span id="result-count">Loading sample tenders...</span>
+            <span>Source: eprocure.gov.in (Sample snapshot &middot; 21 Dec 2026)</span>
           </div>
+
+          <div class="feed-list" id="feed-list"></div>
 
           <div class="feed-note mono">
-            Note: Copy any Tender ID above into <strong>eprocure.gov.in</strong> &rarr; Active Tenders / Search to view the full BOQ, tender value, and official PDF documents.
+            Tip: To add, edit, or test a past closing date, open <strong>tenders.js</strong> &mdash; the page updates automatically on refresh.
           </div>
         </div>
       </div>
@@ -391,22 +172,22 @@
             <span class="corner tl" aria-hidden="true"></span>
             <span class="corner br" aria-hidden="true"></span>
             <span class="f-num mono">01</span>
-            <h3>Official Source Tracking</h3>
+            <h3>Single Data File</h3>
             <p>
-              Follow notices straight from government portals like CPPP
-              (eprocure.gov.in) with exact Tender IDs and reference numbers.
+              All sample tenders sit cleanly inside one file (tenders.js),
+              making it effortless to add or update notices without editing HTML.
             </p>
-            <div class="f-foot mono">Verified IDs &rarr;</div>
+            <div class="f-foot mono">Easy to edit &rarr;</div>
           </article>
 
           <article class="f-card card-coral reveal">
             <span class="corner tl" aria-hidden="true"></span>
             <span class="corner br" aria-hidden="true"></span>
             <span class="f-num mono">02</span>
-            <h3>Quick Category Sorting</h3>
+            <h3>Instant Search &amp; Filters</h3>
             <p>
-              Split Energy, Civil Works, and Tech tenders cleanly so your team
-              never wastes a morning scrolling irrelevant listings.
+              Combine keyword search with Energy, Works, and Tech category tabs
+              so you find the right bid in seconds.
             </p>
             <div class="f-foot mono">Clean desk &rarr;</div>
           </article>
@@ -415,12 +196,12 @@
             <span class="corner tl" aria-hidden="true"></span>
             <span class="corner br" aria-hidden="true"></span>
             <span class="f-num mono">03</span>
-            <h3>Deadline Highlights</h3>
+            <h3>Auto Deadline Status</h3>
             <p>
-              Spot urgent closing dates fast with clear color tags and plain
-              countdowns right next to every single tender.
+              Days remaining recalculate from today&rsquo;s date automatically
+              and flip to &ldquo;Closed&rdquo; once a tender passes its deadline.
             </p>
-            <div class="f-foot mono">On time bids &rarr;</div>
+            <div class="f-foot mono">Always accurate &rarr;</div>
           </article>
         </div>
       </div>
@@ -448,8 +229,8 @@
           <div class="t-step reveal">
             <div class="t-dot dot-coral mono">B</div>
             <div class="t-body">
-              <h3>Review the live sheet</h3>
-              <p>Scan official Tender IDs, issuing bodies, and closing dates in one bright table.</p>
+              <h3>Review the sample sheet</h3>
+              <p>Search and filter Tender IDs, issuing bodies, and auto-calculated closing countdowns.</p>
             </div>
           </div>
 
@@ -472,8 +253,8 @@
             <span class="eyebrow mono eyebrow-marigold">Project Owner Contact</span>
             <h2>Questions, ideas, or feedback on TenderWatch AI?</h2>
             <p>
-              Reach out directly to the owner below. Next, we can connect a
-              live search bar, a sign-up form, or automatic portal fetching.
+              Reach out directly to the owner below. Next, we can add a
+              saved-bids list, a submission form, or automatic portal fetching.
             </p>
           </div>
 
@@ -492,9 +273,13 @@
   <footer class="footer">
     <div class="container footer-row">
       <p class="mono">&copy; 2026 TenderWatch AI &middot; Owner: <a class="footer-link" href="mailto:arsalanahmad172006@gmail.com">arsalanahmad172006@gmail.com</a></p>
-      <p class="mono footer-muted">Sample data sourced from eprocure.gov.in (21 Dec 2026)</p>
+      <p class="mono footer-muted">Sample data sourced from eprocure.gov.in (snapshot 21 Dec 2026)</p>
     </div>
   </footer>
+
+  <!-- Load tender data first, then the page logic -->
+  <script src="tenders.js"></script>
+  <script src="app.js"></script>
 
 </body>
 </html>

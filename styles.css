@@ -296,6 +296,10 @@ a {
   color: #7ef0c8;
 }
 
+.ticker-item em.ticker-status-closed {
+  color: #fca5a5;
+}
+
 .ticker-sep {
   opacity: 0.45;
 }
@@ -644,12 +648,24 @@ a {
 }
 
 .due-pill {
-  background: #ffe5dc;
-  color: #b42d13;
-  border: 1px solid var(--coral);
+  background: #dcfce7;
+  color: #0d5c49;
+  border: 1px solid var(--emerald);
   font-size: 0.7rem;
   font-weight: 800;
   padding: 3px 8px;
+}
+
+.due-soon {
+  background: #ffe5dc;
+  color: #b42d13;
+  border-color: var(--coral);
+}
+
+.due-closed {
+  background: #e2e8f0;
+  color: #334155;
+  border-color: #64748b;
 }
 
 .sheet-top {
@@ -735,6 +751,12 @@ a {
   background: #e3ecff;
 }
 
+.stamp-closed {
+  border-color: #64748b;
+  color: #334155;
+  background: #f1f5f9;
+}
+
 .stamp-label {
   font-size: 0.62rem;
   font-weight: 800;
@@ -767,7 +789,7 @@ a {
 
 .meter-fill {
   height: 100%;
-  width: 0%;
+  width: var(--fill, 0%);
   background: repeating-linear-gradient(
     -45deg,
     var(--emerald),
@@ -775,7 +797,7 @@ a {
     #19a182 6px,
     #19a182 12px
   );
-  animation: fillBar 1.15s var(--ease-snappy) 0.55s forwards;
+  animation: fillDynamic 1s var(--ease-snappy) 0.45s both;
 }
 
 .fill-c2 {
@@ -786,7 +808,6 @@ a {
     #f06f54 6px,
     #f06f54 12px
   );
-  animation: fillBarC2 1.15s var(--ease-snappy) 0.55s forwards;
 }
 
 .fill-c3 {
@@ -797,7 +818,10 @@ a {
     #4c72f0 6px,
     #4c72f0 12px
   );
-  animation: fillBarC3 1.15s var(--ease-snappy) 0.55s forwards;
+}
+
+.fill-closed {
+  background: #cbd5e1;
 }
 
 .sheet-meta {
@@ -871,18 +895,12 @@ a {
 }
 
 /* =============================================
-   8. Pure-CSS Filterable Live Official Tender Desk
+   8. Searchable & Filterable Sample Data Desk
    ============================================= */
 .feed-shell {
   background: var(--card);
   border: 1.5px solid var(--ink);
   box-shadow: 7px 7px 0 var(--cobalt-deep);
-}
-
-.filter-input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
 }
 
 .feed-bar {
@@ -917,48 +935,138 @@ a {
   transform: translateY(-2px);
 }
 
-.feed-status {
-  font-size: 0.75rem;
-  color: var(--ink-soft);
-}
-
 /* Color-coded active tab states */
-#f-all:checked ~ .feed-bar label[for="f-all"] {
+.tab-all.is-active {
   background: var(--cobalt);
   color: #ffffff;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-#f-energy:checked ~ .feed-bar label[for="f-energy"] {
+.tab-energy.is-active {
   background: var(--emerald);
   color: #ffffff;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-#f-works:checked ~ .feed-bar label[for="f-works"] {
+.tab-works.is-active {
   background: var(--coral);
   color: #ffffff;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-#f-tech:checked ~ .feed-bar label[for="f-tech"] {
+.tab-tech.is-active {
   background: var(--marigold);
   color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-/* Filter matching rows cleanly with zero JS */
-#f-energy:checked ~ .feed-list .feed-row:not([data-cat="energy"]),
-#f-works:checked ~ .feed-list .feed-row:not([data-cat="works"]),
-#f-tech:checked ~ .feed-list .feed-row:not([data-cat="tech"]) {
-  display: none;
+/* Search Box */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 250px;
+  max-width: 340px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--rule);
+  outline: none;
+  transition: box-shadow 0.18s var(--ease-snappy), background-color 0.18s ease;
+}
+
+.search-input:focus {
+  background: #ffffff;
+  box-shadow: 3px 3px 0 var(--cobalt);
+}
+
+.clear-btn {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: var(--marigold-soft);
+}
+
+.feed-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 22px;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
 }
 
 .feed-row {
   display: grid;
-  grid-template-columns: 185px 1fr 84px 110px 76px;
+  grid-template-columns: 185px 1fr 84px 126px 76px;
   align-items: center;
   gap: 16px;
   padding: 18px 22px;
   border-bottom: 1px solid var(--rule);
   transition: background-color 0.2s ease, padding-left 0.22s var(--ease-snappy);
   animation: rowReveal 0.35s var(--ease-snappy) both;
+}
+
+.row-date-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.row-status {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border: 1px solid var(--ink);
+  text-transform: uppercase;
+}
+
+.status-open {
+  background: #dcfce7;
+  color: #0d5c49;
+}
+
+.status-soon,
+.status-today {
+  background: #ffe5de;
+  color: #b52c12;
+}
+
+.status-closed {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.date-closed {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.feed-empty {
+  padding: 40px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-soft);
 }
 
 .feed-row:last-child {
@@ -1305,19 +1413,9 @@ a {
   100% { opacity: 1; transform: scale(1) rotate(-7deg); }
 }
 
-@keyframes fillBar {
+@keyframes fillDynamic {
   from { width: 0%; }
-  to { width: 89%; }
-}
-
-@keyframes fillBarC2 {
-  from { width: 0%; }
-  to { width: 71%; }
-}
-
-@keyframes fillBarC3 {
-  from { width: 0%; }
-  to { width: 78%; }
+  to { width: var(--fill, 0%); }
 }
 
 @keyframes rowReveal {
@@ -1356,9 +1454,7 @@ a {
   .hl-swipe {
     background-size: 100% 100% !important;
   }
-  .meter-fill { width: 89% !important; }
-  .fill-c2 { width: 71% !important; }
-  .fill-c3 { width: 78% !important; }
+  .meter-fill { width: var(--fill, 0%) !important; }
 }
 
 /* =============================================
@@ -1388,6 +1484,10 @@ a {
     margin-top: 12px;
   }
 
+  .search-wrap {
+    max-width: none;
+  }
+
   .feed-row {
     grid-template-columns: 1fr auto;
     gap: 8px 14px;
@@ -1398,7 +1498,7 @@ a {
     display: none;
   }
 
-  .row-date {
+  .row-date-wrap {
     grid-column: 2;
     grid-row: 1;
   }
